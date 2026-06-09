@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>สมัครสมาชิก</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #74ebd5, #9face6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+/* กล่องฟอร์ม */
+.container {
+    width: 450px;
+    background: #fff;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* input */
+input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+/* label */
+label {
+    font-weight: bold;
+}
+
+/* error text */
+.error {
+    color: red;
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+/* radio / checkbox */
+.inline {
+    display: inline-block;
+    margin-right: 10px;
+}
+
+/* ปุ่ม */
+button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    background: #4CAF50;
+    color: white;
+    font-size: 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #2e7d32;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>แบบฟอร์มสมัครสมาชิก</h2>
+
+<form onsubmit="return validateForm()">
+
+<!-- Text Box -->
+<label>ชื่อ-นามสกุล</label>
+<input type="text" id="name">
+<div class="error" id="nameError"></div>
+
+<!-- Email -->
+<label>Email</label>
+<input type="email" id="email">
+<div class="error" id="emailError"></div>
+
+<!-- Password -->
+<label>Password</label>
+<input type="password" id="password">
+<div class="error" id="passError"></div>
+
+<!-- Radio Button -->
+<label>เพศ</label><br>
+<label class="inline"><input type="radio" name="gender"> ชาย</label>
+<label class="inline"><input type="radio" name="gender"> หญิง</label>
+<br><br>
+
+<!-- Checkbox -->
+<label>ความสนใจ</label><br>
+<label class="inline"><input type="checkbox"> Coding</label>
+<label class="inline"><input type="checkbox"> Design</label>
+<label class="inline"><input type="checkbox"> Network</label>
+<br><br>
+
+<!-- Select -->
+<label>ระดับการศึกษา</label>
+<select id="education">
+    <option value="">-- กรุณาเลือก --</option>
+    <option>ปวช.</option>
+    <option>ปวส.</option>
+    <option>ปริญญาตรี</option>
+</select>
+<div class="error" id="eduError"></div>
+
+<!-- Textarea -->
+<label>แนะนำตัว</label>
+<textarea rows="4" id="bio"></textarea>
+
+<br>
+
+<!-- Submit Button -->
+<button type="submit">สมัครสมาชิก</button>
+
+</form>
+</div>
+
+<script>
+function validateForm() {
+
+    let valid = true;
+
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("password").value;
+    let education = document.getElementById("education").value;
+
+    // Validation 1: ชื่อห้ามว่าง
+    if (name === "") {
+        document.getElementById("nameError").innerText = "กรุณากรอกชื่อ";
+        valid = false;
+    } else {
+        document.getElementById("nameError").innerText = "";
+    }
+
+    // Validation 2: Email ต้องมี @
+    if (email === "" || !email.includes("@")) {
+        document.getElementById("emailError").innerText = "Email ไม่ถูกต้อง";
+        valid = false;
+    } else {
+        document.getElementById("emailError").innerText = "";
+    }
+
+    // Validation 3: Password อย่างน้อย 6 ตัว
+    if (password.length < 6) {
+        document.getElementById("passError").innerText = "รหัสผ่านต้องมีอย่างน้อย 6 ตัว";
+        valid = false;
+    } else {
+        document.getElementById("passError").innerText = "";
+    }
+
+    // Validation 4: ต้องเลือก Select
+    if (education === "") {
+        document.getElementById("eduError").innerText = "กรุณาเลือกระดับการศึกษา";
+        valid = false;
+    } else {
+        document.getElementById("eduError").innerText = "";
+    }
+
+    if (valid) {
+        alert("สมัครสมาชิกสำเร็จ 🎉");
+    }
+
+    return false;
+}
+</script>
+
+</body>
+</html>
